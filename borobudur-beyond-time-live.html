@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borobudur Beyond Time — Kampanye Wisata Sejarah AR Dinas Pariwisata Kabupaten Magelang</title>
+  <style>
+    :root {
+      --bg-charcoal: #0E0E10;
+      --bg-surface: #141418;
+      --bg-surface-elevated: #1B1B21;
+      --gold-stupa: #E5B85C;
+      --gold-stupa-deep: #D4A344;
+      --cyan-ar: #38BDF8;
+      --cyan-glow: #5CE1E6;
+      --terracotta: #A45A3D;
+      --terracotta-warm: #8C4A32;
+      --text-primary: #F4F1EA;
+      --text-secondary: #B7B2A8;
+      --text-muted: #847F76;
+      --border-subtle: rgba(229, 184, 92, 0.22);
+      --border-cyan: rgba(56, 189, 248, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-charcoal);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 14, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 184, 92, 0.16);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+      color: var(--gold-stupa);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan-ar);
+      box-shadow: 0 0 12px var(--cyan-ar);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    nav a:hover {
+      color: var(--gold-stupa);
+    }
+
+    .nav-cta {
+      background: var(--gold-stupa);
+      color: var(--bg-charcoal);
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-stupa-deep);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 72px;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 18% 15%, rgba(229, 184, 92, 0.11), transparent 45%),
+        linear-gradient(180deg, #121216 0%, var(--bg-charcoal) 100%);
+      border-bottom: 1px solid rgba(164, 90, 61, 0.28);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(229, 184, 92, 0.14);
+      color: var(--gold-stupa);
+      border: 1px solid rgba(229, 184, 92, 0.35);
+    }
+
+    .pill-cyan {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan-glow);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gold-stupa);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .slogan {
+      font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 28px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-stupa), var(--gold-stupa-deep));
+      color: var(--bg-charcoal);
+      font-weight: 800;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(229, 184, 92, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(229, 184, 92, 0.34);
+    }
+
+    .btn-secondary {
+      background: rgba(20, 20, 24, 0.9);
+      color: var(--cyan-glow);
+      font-weight: 600;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-cyan);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--cyan-glow);
+    }
+
+    /* Mascot Card Right */
+    .mascot-card {
+      background: linear-gradient(160deg, var(--bg-surface-elevated), var(--bg-surface));
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .mascot-frame {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #101014;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .mascot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mascot-meta {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(164, 90, 61, 0.3);
+      padding-top: 12px;
+    }
+
+    .mascot-name {
+      font-weight: 700;
+      color: var(--gold-stupa);
+      font-size: 0.98rem;
+    }
+
+    .mascot-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .tag-terracotta {
+      background: rgba(164, 90, 61, 0.22);
+      color: #E79B7D;
+      border: 1px solid rgba(164, 90, 61, 0.45);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    section.band {
+      padding: 72px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    section.band-alt {
+      background: var(--bg-surface);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      color: var(--cyan-ar);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      color: var(--gold-stupa);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      max-width: 66ch;
+      font-size: 0.98rem;
+    }
+
+    /* Video Player & 4 Scenes */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .video-box {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .video-stage {
+      aspect-ratio: 16 / 9;
+      background: #09090b;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-controls-bar {
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border-top: 1px solid rgba(229, 184, 92, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scene-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid rgba(164, 90, 61, 0.35);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .scene-card:hover {
+      background: #22222a;
+      transform: translateX(3px);
+    }
+
+    .scene-card.active {
+      border-color: var(--cyan-ar);
+      border-left-color: var(--cyan-glow);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .scene-card.jingle-card {
+      border-left-color: var(--gold-stupa);
+    }
+
+    .scene-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-glow);
+    }
+
+    .scene-card.jingle-card .scene-top {
+      color: var(--gold-stupa);
+    }
+
+    .scene-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .scene-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* AR How It Works */
+    .ar-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-cyan);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan-glow);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      color: var(--text-primary);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .highlight-cyan {
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+
+    /* 3 AR Route Cards */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .route-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid rgba(164, 90, 61, 0.45);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .route-zone {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #E89E80;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .route-card h3 {
+      color: var(--gold-stupa);
+      font-size: 1.22rem;
+      margin-bottom: 10px;
+    }
+
+    .route-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .route-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .route-tag {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan-glow);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .route-footer {
+      border-top: 1px solid rgba(164, 90, 61, 0.3);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery: Poster & Instagram */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .gallery-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .gallery-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .gallery-title {
+      font-weight: 700;
+      color: var(--gold-stupa);
+      font-size: 1.05rem;
+    }
+
+    .gallery-ratio {
+      font-size: 0.78rem;
+      color: var(--cyan-glow);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .poster-box {
+      aspect-ratio: 2 / 3;
+      max-height: 540px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d0d10;
+      border: 1px solid rgba(229, 184, 92, 0.25);
+    }
+
+    .ig-box {
+      aspect-ratio: 1 / 1;
+      max-height: 540px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d0d10;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .poster-box img, .ig-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      background: #0A0A0C;
+      border-top: 2px solid rgba(164, 90, 61, 0.45);
+      padding: 44px 0 36px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-agency h3 {
+      color: var(--gold-stupa);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-agency p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 54ch;
+    }
+
+    .privacy-note {
+      background: rgba(164, 90, 61, 0.14);
+      border: 1px solid rgba(164, 90, 61, 0.4);
+      color: #EBC3B2;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      max-width: 420px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .ai-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan-glow);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h3 {
+      color: var(--gold-stupa);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-steps li {
+      background: var(--bg-surface);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .video-grid,
+      .ar-steps,
+      .routes-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>BOROBUDUR BEYOND TIME</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <a href="#video-kampanye">Video Kampanye</a>
+        <a href="#cara-kerja-ar">Cara Kerja AR</a>
+        <a href="#rute-tur">Rute Tur AR</a>
+        <a href="#galeri">Poster &amp; Instagram</a>
+      </nav>
+      <button type="button" class="nav-cta" onclick="openArModal()">Coba Tur AR Sekarang</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="pill-gold">Dinas Pariwisata Kabupaten Magelang</span>
+            <span class="pill-cyan">Wisata Sejarah AR • Usia 17–25 Tahun</span>
+          </div>
+          <h1>Borobudur Beyond Time</h1>
+          <p class="slogan">Jelajahi sejarah dalam dimensi baru</p>
+          <p class="hero-desc">
+            Arahkan kamera smartphone ke relief batu Candi Borobudur dan saksikan kisah maritim Nusantara,
+            kapal layar tiga dimensi, serta relief hidup muncul langsung di hadapanmu bersama pemandu tawon berarmor emas-hitam.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="openArModal()">
+              <span>Coba Tur AR Sekarang</span>
+            </button>
+            <a href="#video-kampanye" class="btn-secondary">Tonton Video 60 Detik</a>
+          </div>
+        </div>
+
+        <aside class="mascot-card" aria-label="Maskot Tawon Berarmor Emas Hitam">
+          <div class="mascot-frame">
+            <img
+              src="Gemini_Generated_Image_wu1yylwu1yylwu1y.jpeg"
+              alt="Maskot tawon kartun dua dimensi berarmor emas hitam dengan aksen biru terang"
+            />
+          </div>
+          <div class="mascot-meta">
+            <div>
+              <div class="mascot-name">Maskot Tawon Berarmor</div>
+              <div class="mascot-sub">Kartun 2D • Armor Emas-Hitam • Pemandu AR</div>
+            </div>
+            <span class="tag-terracotta">Pemandu Lapangan</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Video Kampanye 60 Detik -->
+    <section id="video-kampanye" class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Film Kampanye 60 Detik</span>
+          <h2>Dari Obrolan Santai ke Jingle Penutup 15 Detik</h2>
+          <p class="section-lead">
+            Kampanye empat adegan berdurasi 60 detik: obrolan dan suasana di scene satu hingga tiga, lalu ditutup jingle 15 detik yang mengajak jelajah Borobudur kapan saja.
+          </p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-box">
+            <div class="video-stage">
+              <video id="campaignVideo" controls preload="metadata" poster="Gemini_Generated_Image_r0cjzpr0cjzpr0cj.jpeg">
+                <source src="202612131858.mp4" type="video/mp4" />
+                Browser Anda tidak mendukung pemutar video HTML5.
+              </video>
+            </div>
+            <div class="video-controls-bar">
+              <div>
+                <strong style="color: var(--gold-stupa); font-size: 0.92rem;">202612131858.mp4</strong>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">Durasi 60 detik • Klik adegan di samping untuk melompat ke detik tertentu</div>
+              </div>
+              <button type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 0.84rem;" onclick="jumpToScene(0)">
+                Putar Ulang dari 00:00
+              </button>
+            </div>
+          </div>
+
+          <div class="scene-list" role="list" aria-label="Struktur 4 Adegan Video 60 Detik">
+            <div class="scene-card active" role="listitem" onclick="jumpToScene(0)">
+              <div class="scene-top">
+                <span>SCENE 1 • OBROLAN</span>
+                <span>00:00 – 00:15</span>
+              </div>
+              <div class="scene-title">Pagi di Candi &amp; Buka Kamera HP</div>
+              <div class="scene-desc">Obrolan awal wisata pagi anak muda saat mengarahkan ponsel ke dinding relief Borobudur.</div>
+            </div>
+
+            <div class="scene-card" role="listitem" onclick="jumpToScene(15)">
+              <div class="scene-top">
+                <span>SCENE 2 • OBROLAN</span>
+                <span>00:15 – 00:30</span>
+              </div>
+              <div class="scene-title">Membaca Relief &amp; Kehadiran Maskot</div>
+              <div class="scene-desc">Obrolan ringan saat kode relief batu terbaca dan maskot tawon berarmor mulai memandu.</div>
+            </div>
+
+            <div class="scene-card" role="listitem" onclick="jumpToScene(30)">
+              <div class="scene-top">
+                <span>SCENE 3 • OBROLAN</span>
+                <span>00:30 – 00:45</span>
+              </div>
+              <div class="scene-title">Kapal Layar 3D &amp; Relief Hidup</div>
+              <div class="scene-desc">Animasi kapal layar tiga dimensi dan figur relief hidup muncul melampaui pahatan batu.</div>
+            </div>
+
+            <div class="scene-card jingle-card" role="listitem" onclick="jumpToScene(45)">
+              <div class="scene-top">
+                <span>SCENE 4 • JINGLE 15 DETIK</span>
+                <span>00:45 – 01:00</span>
+              </div>
+              <div class="scene-title">Jingle Penutup Borobudur Beyond Time</div>
+              <div class="scene-desc">Jingle 15 detik penuh energi: scan relief batu, sejarah hidup nyata, jelajah Borobudur seru tiap waktu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Kerja Pemindaian Relief AR -->
+    <section id="cara-kerja-ar" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Teknologi Augmented Reality</span>
+          <h2>Cara Kerja Pemindaian Relief Candi Lewat Kamera HP</h2>
+          <p class="section-lead">
+            Tanpa alat tambahan yang rumit—cukup gunakan kamera smartphone untuk mengenali pola pahatan batu dan menampilkan lapisan sejarah interaktif.
+          </p>
+        </div>
+
+        <div class="ar-steps">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Arahkan Kamera ke Relief Batu</h3>
+            <p>
+              Buka mode pemindai AR lalu arahkan kamera HP ke panel relief di lorong Candi Borobudur dengan pencahayaan yang cukup agar <span class="highlight-cyan">marker pahatan batu</span> terkunci presisi.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Deteksi Pola &amp; Lapisan Hologram</h3>
+            <p>
+              Sistem mengenali kontur relief dan memunculkan <span class="highlight-cyan">garis proyeksi biru terang</span> beserta keterangan singkat kisah di balik setiap adegan pahatan.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Animasi 3D Kapal Layar &amp; Relief Hidup</h3>
+            <p>
+              Saksikan <span class="highlight-cyan">kapal layar 3D</span> melaju dan <span class="highlight-cyan">tokoh relief hidup</span> bergerak di layar ponsel sehingga cerita sejarah terasa nyata dan mudah dipahami.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiga Kartu Rute Tur AR -->
+    <section id="rute-tur" class="band band-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Eksplorasi Terarah</span>
+          <h2>Tiga Kartu Rute Tur AR</h2>
+          <p class="section-lead">
+            Pilih jalur jelajah sesuai waktu luang dan minat sejarahmu selama berada di kawasan Candi Borobudur, Kabupaten Magelang.
+          </p>
+        </div>
+
+        <div class="routes-grid">
+          <article class="route-card">
+            <div>
+              <div class="route-zone">Rute 01 • Jelajah Maritim</div>
+              <h3>Jejak Kapal Borobudur &amp; Samudra</h3>
+              <p>
+                Fokus pada relief perahu dan pelayaran Nusantara. Lihat kapal layar 3D berlayar di atas pahatan batu sambil menyimak peran jalur perdagangan laut masa lalu.
+              </p>
+              <div class="route-tags">
+                <span class="route-tag">Kapal Layar 3D</span>
+                <span class="route-tag">Relief Maritim</span>
+                <span class="route-tag">±20 Menit</span>
+              </div>
+            </div>
+            <div class="route-footer">
+              <span>Titik Mulai: Koridor Bawah</span>
+              <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;" onclick="openArModal('Jejak Kapal Borobudur & Samudra')">Pilih Rute</button>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div>
+              <div class="route-zone">Rute 02 • Kisah Kehidupan</div>
+              <h3>Relief Hidup &amp; Kisah Sehari-hari</h3>
+              <p>
+                Hidupkan kembali adegan tokoh masyarakat, arsitektur, dan kisah naratif pada dinding candi melalui animasi karakter relief yang bergerak interaktif di layar HP.
+              </p>
+              <div class="route-tags">
+                <span class="route-tag">Relief Hidup</span>
+                <span class="route-tag">Narasi Visual</span>
+                <span class="route-tag">±25 Menit</span>
+              </div>
+            </div>
+            <div class="route-footer">
+              <span>Titik Mulai: Galeri Relief</span>
+              <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;" onclick="openArModal('Relief Hidup & Kisah Sehari-hari')">Pilih Rute</button>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <div>
+              <div class="route-zone">Rute 03 • Siluet &amp; Cakrawala</div>
+              <h3>Panorama Stupa &amp; Siluet Waktu</h3>
+              <p>
+                Rute singkat bernuansa pagi atau senja yang memadukan pesona stupa terawang dengan lapisan informasi sejarah dan panduan visual maskot tawon berarmor.
+              </p>
+              <div class="route-tags">
+                <span class="route-tag">Siluet Stupa</span>
+                <span class="route-tag">Spot Foto AR</span>
+                <span class="route-tag">±15 Menit</span>
+              </div>
+            </div>
+            <div class="route-footer">
+              <span>Titik Mulai: Pelataran Atas</span>
+              <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;" onclick="openArModal('Panorama Stupa & Siluet Waktu')">Pilih Rute</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Poster Utama & Unggahan Instagram -->
+    <section id="galeri" class="band">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Materi Visual Kampanye</span>
+          <h2>Galeri Poster Utama &amp; Unggahan Instagram</h2>
+          <p class="section-lead">
+            Visual kampanye resmi yang dirancang untuk menarik wisatawan muda usia 17–25 tahun melalui poster vertikal dan konten sudut pandang kamera ponsel di Instagram.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <div class="gallery-label-row">
+              <span class="gallery-title">Poster Utama Kampanye</span>
+              <span class="gallery-ratio">Rasio 2:3</span>
+            </div>
+            <div class="poster-box">
+              <img
+                src="Gemini_Generated_Image_r0cjzpr0cjzpr0cj.jpeg"
+                alt="Poster utama Borobudur Beyond Time dengan latar stupa, maskot tawon berarmor, dan proyeksi relief biru"
+              />
+            </div>
+            <p class="gallery-caption">
+              Poster utama bertajuk <strong>Borobudur Beyond Time</strong> dengan nuansa stupa dan proyeksi relief biru terang.
+            </p>
+          </div>
+
+          <div class="gallery-card">
+            <div class="gallery-label-row">
+              <span class="gallery-title">Unggahan Instagram (POV Kamera HP)</span>
+              <span class="gallery-ratio">Rasio 1:1</span>
+            </div>
+            <div class="ig-box">
+              <img
+                src="Gemini_Generated_Image_lx1u3ylx1u3ylx1u.jpeg"
+                alt="Unggahan Instagram sudut pandang memegang smartphone memindai relief Candi Borobudur dengan hologram biru dan maskot tawon"
+              />
+            </div>
+            <p class="gallery-caption">
+              Konten feed Instagram berformat persegi yang memperlihatkan pengalaman nyata memegang HP saat memindai relief batu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-agency">
+          <h3>Dinas Pariwisata Kabupaten Magelang</h3>
+          <p>
+            Program edukasi dan promosi wisata sejarah berbasis Augmented Reality <strong>Borobudur Beyond Time</strong> bagi generasi muda (usia 17–25 tahun) di kawasan wisata Candi Borobudur, Kabupaten Magelang, Jawa Tengah.
+          </p>
+        </div>
+
+        <div class="privacy-note">
+          <strong>Keamanan Privasi Pengunjung:</strong> Halaman ini tidak menggunakan formulir pengumpulan data pribadi, pendaftaran akun, maupun input informasi sensitif pengunjung.
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Dinas Pariwisata Kabupaten Magelang • Borobudur Beyond Time</span>
+        <span class="ai-badge">Dibuat dengan bantuan AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Panduan Cepat Tur AR -->
+  <div id="arModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="arModalTitle">
+    <div class="modal-card">
+      <h3 id="arModalTitle">Panduan Singkat Coba Tur AR</h3>
+      <p id="arModalSubtitle">
+        Siapkan kamera smartphone Anda untuk memulai pengalaman tur AR <strong>Borobudur Beyond Time</strong>.
+      </p>
+      <ul class="modal-steps">
+        <li><strong>1. Aktifkan Izin Kamera:</strong> Izinkan akses kamera pada browser/aplikasi saat berada di area tur yang diizinkan.</li>
+        <li><strong>2. Bidik Relief Batu:</strong> Posisikan ponsel sejajar dengan relief hingga garis panduan biru terang muncul.</li>
+        <li><strong>3. Nikmati Animasi 3D:</strong> Geser sudut pandang perlahan untuk melihat kapal layar dan relief hidup.</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeArModal()">Tutup</button>
+        <a href="#cara-kerja-ar" class="btn-primary" style="padding: 10px 18px; font-size: 0.88rem;" onclick="closeArModal()">Lihat Cara Kerja</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const videoEl = document.getElementById('campaignVideo');
+    const sceneCards = document.querySelectorAll('.scene-card');
+    const modalEl = document.getElementById('arModal');
+    const modalSubtitleEl = document.getElementById('arModalSubtitle');
+
+    function setActiveScene(index) {
+      sceneCards.forEach((card, idx) => {
+        card.classList.toggle('active', idx === index);
+      });
+    }
+
+    function jumpToScene(seconds) {
+      const sceneIndex = Math.min(3, Math.max(0, Math.floor(seconds / 15)));
+      setActiveScene(sceneIndex);
+      if (videoEl) {
+        videoEl.currentTime = seconds;
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+
+    if (videoEl) {
+      videoEl.addEventListener('timeupdate', () => {
+        const t = videoEl.currentTime || 0;
+        const sceneIndex = Math.min(3, Math.max(0, Math.floor(t / 15)));
+        setActiveScene(sceneIndex);
+      });
+    }
+
+    function openArModal(routeName) {
+      if (routeName) {
+        modalSubtitleEl.innerHTML =
+          'Rute terpilih: <strong style="color: var(--cyan-glow);">' +
+          routeName +
+          '</strong>. Ikuti langkah singkat berikut untuk memulai tur AR.';
+      } else {
+        modalSubtitleEl.innerHTML =
+          'Siapkan kamera smartphone Anda untuk memulai pengalaman tur AR <strong>Borobudur Beyond Time</strong>.';
+      }
+      modalEl.classList.add('open');
+    }
+
+    function closeArModal() {
+      modalEl.classList.remove('open');
+    }
+
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) {
+        closeArModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalEl.classList.contains('open')) {
+        closeArModal();
+      }
+    });
+  </script>
+</body>
+</html>
